@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kavel Image Aspect-Ratio &amp; MCP Payload Studio</title>
+  <meta name="description" content="Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Interactive browser aspect-ratio previewer and JSON-RPC 2.0 MCP payload builder." />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 2rem; margin: 0 0 12px; }
+    p.lead { color: var(--muted); max-width: 72ch; margin: 0 0 28px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 12px 0 6px; }
+    input, textarea { width: 100%; background: #0b1220; color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font: inherit; }
+    textarea { min-height: 84px; resize: vertical; }
+    .ratios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ratio-btn { background: #0b1220; color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-weight: 600; }
+    .ratio-btn.active { border-color: var(--accent); background: rgba(56,189,248,0.16); color: #e0f2fe; }
+    .stage { display: flex; align-items: center; justify-content: center; min-height: 220px; background: #0b1220; border: 1px dashed var(--border); border-radius: 12px; padding: 16px; }
+    .frame { background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(168,85,247,0.28)); border: 2px solid var(--accent); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; transition: all 0.2s ease; }
+    pre { background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 0.85rem; }
+    button.copy { margin-top: 10px; background: var(--accent); color: #082f49; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+    .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kavel Image Aspect-Ratio &amp; MCP Payload Studio</h1>
+    <p class="lead">Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Frame your composition offline, pick a supported aspect ratio, and copy a verified JSON-RPC 2.0 payload ready for the <a href="https://www.kavel.ai/image">AI image generator</a> and its Streamable HTTP MCP server.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Composition &amp; Prompt</h2>
+        <label for="prompt">Prompt (up to 2,000 chars)</label>
+        <textarea id="prompt">Studio portrait with soft rim lighting, natural film grain, crisp eyes, warm background bokeh</textarea>
+
+        <label for="tool">Optional Effect Slug (from find_kavel_tool)</label>
+        <input id="tool" value="hairstyle-changer" placeholder="Leave blank for text-to-image" />
+
+        <label for="imgUrl">Optional Reference Photo URL</label>
+        <input id="imgUrl" value="" placeholder="https://example.com/your-photo.jpg" />
+
+        <label>Supported MCP Aspect Ratios</label>
+        <div class="ratios" id="ratios">
+          <button type="button" class="ratio-btn active" data-r="1:1" data-w="1024" data-h="1024">1:1 Square</button>
+          <button type="button" class="ratio-btn" data-r="16:9" data-w="1344" data-h="768">16:9 Landscape</button>
+          <button type="button" class="ratio-btn" data-r="9:16" data-w="768" data-h="1344">9:16 Vertical</button>
+          <button type="button" class="ratio-btn" data-r="4:3" data-w="1152" data-h="896">4:3 Classic</button>
+          <button type="button" class="ratio-btn" data-r="3:4" data-w="896" data-h="1152">3:4 Portrait</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Live Frame Preview</h2>
+        <div class="stage">
+          <div class="frame" id="frame" style="width:160px;height:160px;">
+            <strong id="frameRatio">1:1</strong>
+            <small id="frameDims" style="color:#cbd5e1">1024 × 1024 px</small>
+          </div>
+        </div>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:12px;">Test directly in your browser on the <a href="https://www.kavel.ai/image">AI image generator</a>, or wire the JSON-RPC call below into Claude Code, Cursor, or any MCP client.</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>3. Ready-to-Use MCP JSON-RPC 2.0 Payload</h2>
+      <pre id="out"></pre>
+      <button type="button" class="copy" id="copyBtn">Copy JSON-RPC Payload</button>
+    </section>
+
+    <footer class="links">
+      <a href="https://www.kavel.ai/image">AI image generator</a>
+      <a href="https://www.kavel.ai/video">https://www.kavel.ai/video</a>
+      <a href="https://www.kavel.ai/ai-video-templates">https://www.kavel.ai/ai-video-templates</a>
+      <a href="https://www.kavel.ai/free">https://www.kavel.ai/free</a>
+      <a href="https://www.kavel.ai/api/mcp">https://www.kavel.ai/api/mcp</a>
+      <a href="https://www.kavel.ai/llms.txt">https://www.kavel.ai/llms.txt</a>
+      <a href="https://www.kavel.ai/pricing">https://www.kavel.ai/pricing</a>
+    </footer>
+  </main>
+  <script>
+    let current = { r: '1:1', w: 1024, h: 1024 };
+    const promptEl = document.getElementById('prompt');
+    const toolEl = document.getElementById('tool');
+    const imgEl = document.getElementById('imgUrl');
+    const outEl = document.getElementById('out');
+    const frameEl = document.getElementById('frame');
+    const frameRatio = document.getElementById('frameRatio');
+    const frameDims = document.getElementById('frameDims');
+
+    function render() {
+      const [rw, rh] = current.r.split(':').map(Number);
+      const scale = 175 / Math.max(rw, rh);
+      frameEl.style.width = Math.round(rw * scale) + 'px';
+      frameEl.style.height = Math.round(rh * scale) + 'px';
+      frameRatio.textContent = current.r;
+      frameDims.textContent = current.w + ' × ' + current.h + ' px';
+      const args = { prompt: promptEl.value.trim().slice(0, 2000), aspect_ratio: current.r };
+      if (toolEl.value.trim()) args.tool = toolEl.value.trim();
+      if (imgEl.value.trim()) args.image_urls = [imgEl.value.trim()];
+      const payload = {
+        endpoint: 'https://www.kavel.ai/api/mcp',
+        body: { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'generate_kavel_image', arguments: args } }
+      };
+      outEl.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    document.querySelectorAll('.ratio-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ratio-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        current = { r: btn.dataset.r, w: Number(btn.dataset.w), h: Number(btn.dataset.h) };
+        render();
+      });
+    });
+    [promptEl, toolEl, imgEl].forEach((el) => el.addEventListener('input', render));
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(outEl.textContent);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy JSON-RPC Payload'; }, 1400);
+    });
+    render();
+  </script>
+</body>
+</html>

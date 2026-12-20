@@ -1,0 +1,16 @@
+{
+  "name": "kavel-image-mcp-skill",
+  "description": "Streamable HTTP MCP server and Agent Skill for Kavel AI image generation and photo effect discovery.",
+  "version": "1.0.0",
+  "author": {
+    "name": "CodeByJJ",
+    "url": "https://github.com/CodeByJJ"
+  },
+  "homepage": "https://www.kavel.ai/image",
+  "repository": "https://github.com/CodeByJJ/kavel-image-mcp-skill",
+  "license": "MIT",
+  "skills": [
+    "./SKILL.md"
+  ],
+  "mcpServers": "./.mcp.json"
+}

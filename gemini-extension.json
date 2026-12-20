@@ -1,0 +1,10 @@
+{
+  "name": "kavel-image-mcp-skill",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to Kavel Streamable HTTP MCP for photo effect lookup and AI image generation.",
+  "mcpServers": {
+    "kavel": {
+      "httpUrl": "https://www.kavel.ai/api/mcp"
+    }
+  }
+}

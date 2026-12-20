@@ -1,0 +1,26 @@
+{
+  "name": "kavel-image-mcp-skill",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency MCP client, Claude/Gemini Agent Skill, and browser aspect-ratio prompt workbench for Kavel AI image generator.",
+  "bin": {
+    "kavel-image-mcp": "./src/kavel-mcp.mjs"
+  },
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-skill",
+    "gemini-cli-extension",
+    "ai-image-generator",
+    "kavel"
+  ],
+  "homepage": "https://www.kavel.ai/image",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeByJJ/kavel-image-mcp-skill.git"
+  },
+  "license": "MIT"
+}
