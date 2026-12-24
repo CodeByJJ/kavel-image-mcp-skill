@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kavel Image Aspect-Ratio &amp; MCP Payload Studio</title>
+  <title>Kavel MCP Setup Guide &amp; Aspect-Ratio Payload Studio</title>
   <meta name="description" content="Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Interactive browser aspect-ratio previewer and JSON-RPC 2.0 MCP payload builder." />
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --ink: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
@@ -31,8 +31,31 @@
 </head>
 <body>
   <main>
-    <h1>Kavel Image Aspect-Ratio &amp; MCP Payload Studio</h1>
+    <h1>Kavel MCP Setup Guide &amp; Aspect-Ratio Payload Studio</h1>
     <p class="lead">Kavel is a free AI video generator and AI image generator — 4K clips with sound, and images you can run without an account or a card. Frame your composition offline, pick a supported aspect ratio, and copy a verified JSON-RPC 2.0 payload ready for the <a href="https://www.kavel.ai/image">AI image generator</a> and its Streamable HTTP MCP server.</p>
+
+    
+    <section class="card" id="mcp-setup" style="margin-bottom:20px;">
+      <h2>MCP Setup Guide (Streamable HTTP)</h2>
+      <p style="color:var(--muted);margin:6px 0 12px;">
+        <strong>Account &amp; Credits:</strong> Browsing tools with <code>find_kavel_tool</code> is free with no account. Generating or editing images with <code>generate_kavel_image</code> uses credits on a linked Kavel account via OAuth 2.0 (new accounts include free starter credits; paid plans start at <strong>$9.90/month</strong> at <a href="https://www.kavel.ai/about">https://www.kavel.ai/about</a>
+      <a href="https://www.kavel.ai/pricing">https://www.kavel.ai/pricing</a>).
+      </p>
+      <label>Claude Code (Direct URL)</label>
+      <pre>claude mcp add --transport http kavel https://www.kavel.ai/api/mcp</pre>
+      <label>Cursor / Windsurf / Generic MCP JSON Config</label>
+      <pre>{
+  "mcpServers": {
+    "kavel": {
+      "type": "http",
+      "url": "https://www.kavel.ai/api/mcp"
+    }
+  }
+}</pre>
+      <p style="color:var(--muted);font-size:0.9rem;margin:10px 0 0;">
+        <strong>Operator:</strong> Kavel (independent sole proprietorship; operator details and policies at <a href="https://www.kavel.ai/about">https://www.kavel.ai/about</a>, contact <a href="mailto:support@kavel.ai">support@kavel.ai</a>).
+      </p>
+    </section>
 
     <div class="grid">
       <section class="card">
